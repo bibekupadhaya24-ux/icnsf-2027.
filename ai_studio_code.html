@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICNSF-2027 | International Conference on Nanoscience &amp; Technology for Sustainable Future</title>
+  <meta name="description" content="ICNSF-2027 organized by School of Nano Sciences (SNS), Central University of Gujarat, Vadodara on 18th & 19th February, 2027 (Hybrid Mode)." />
+
+  <!-- Google Fonts: Outfit (Display), Plus Jakarta Sans (Body), JetBrains Mono (Technical Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-deep: #031118;
+      --bg-surface: #071e29;
+      --bg-elevated: #0b2938;
+      --bg-glass: rgba(7, 30, 41, 0.72);
+      --bg-glass-light: rgba(255, 255, 255, 0.04);
+
+      --border-subtle: rgba(56, 189, 248, 0.14);
+      --border-glow: rgba(16, 185, 129, 0.4);
+
+      --text-primary: #f0f9ff;
+      --text-secondary: #a5c4d4;
+      --text-muted: #6e92a6;
+
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #10b981;
+      --accent-teal: #14b8a6;
+      --accent-gold: #fbbf24;
+
+      --gradient-hero: linear-gradient(135deg, #22d3ee 0%, #10b981 55%, #34d399 100%);
+      --gradient-card: linear-gradient(160deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.03) 100%);
+
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+
+      --shadow-glow: 0 0 40px -10px rgba(34, 211, 238, 0.25);
+      --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.45);
+      --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-display);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb {
+      background: #134054;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-teal); }
+
+    /* Reading Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--gradient-hero);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT UTILITIES & ANIMATIONS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section-alt {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.06), transparent 60%),
+                  linear-gradient(180deg, rgba(7, 30, 41, 0.45) 0%, rgba(3, 17, 24, 0.9) 100%);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+
+    .text-gradient {
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--gradient-hero);
+      color: #03151e;
+      box-shadow: 0 10px 28px -8px rgba(16, 185, 129, 0.5);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(34, 211, 238, 0.65);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+    .btn-secondary:hover {
+      background: rgba(34, 211, 238, 0.1);
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      padding: 14px 0;
+      transition: var(--transition);
+      background: rgba(3, 17, 24, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .navbar.scrolled {
+      padding: 10px 0;
+      background: rgba(3, 17, 24, 0.88);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--gradient-hero);
+      display: grid;
+      place-items: center;
+      color: #03151e;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-hero);
+      transition: width 0.25s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 10px 20px;
+      font-size: 0.86rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 16px;
+      right: 16px;
+      background: #071e29;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      z-index: 890;
+      box-shadow: var(--shadow-card);
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .mobile-nav a:hover {
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 128px 0 80px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(16, 185, 129, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.14), transparent 45%),
+        linear-gradient(180deg, #031118 0%, #061c26 100%);
+    }
+
+    #nano-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .uni-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      color: #fde68a;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .uni-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 10px var(--accent-gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .hero-code {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      letter-spacing: 0.15em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 4.7vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin-bottom: 14px;
+    }
+
+    .hero-motto {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+      display: inline-block;
+      padding-left: 12px;
+      border-left: 3px solid var(--accent-emerald);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .meta-chip .label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-chip .value {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    /* Right Hero Card: Countdown + 5 Pillars */
+    .hero-panel {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-glow), var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-hero);
+    }
+
+    .countdown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .countdown-header span {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
+    }
+
+    .hybrid-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .cd-box {
+      background: rgba(3, 17, 24, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .pillars-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .pillar-item:hover {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.35);
+      transform: translateX(4px);
+    }
+
+    .pillar-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--accent-cyan);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. CONFERENCE FORMAT STRIP
+       ========================================================================== */
+    .format-strip {
+      padding: 28px 0;
+      background: rgba(7, 30, 41, 0.7);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .format-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .format-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .format-pill:hover {
+      border-color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .format-pill.award {
+      border-color: rgba(251, 191, 36, 0.3);
+      background: rgba(251, 191, 36, 0.06);
+      color: #fde68a;
+    }
+
+    /* ==========================================================================
+       7. ABOUT, RATIONALE, OBJECTIVES & OUTCOMES
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .glass-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      color: var(--accent-cyan);
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+    }
+
+    .glass-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .glass-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-emerald);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .outcome-box {
+      background: rgba(3, 17, 24, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .outcome-box .icon-gold {
+      color: var(--accent-gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .outcome-box strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+      color: #fef3c7;
+    }
+
+    .outcome-box span {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       8. ORGANIZING LEADERSHIP
+       ========================================================================== */
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .leader-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 28px 22px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .leader-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-cyan);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .leader-role {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #03151e;
+      background: var(--gradient-hero);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      margin-bottom: 18px;
+    }
+
+    .avatar-ring {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--gradient-hero);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0a2533;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--accent-cyan);
+    }
+
+    .leader-card h4 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .leader-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       9. CONFERENCE THEMES
+       ========================================================================== */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .theme-card {
+      background: rgba(7, 30, 41, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .theme-card:hover {
+      border-color: var(--accent-emerald);
+      background: rgba(11, 41, 56, 0.9);
+      transform: translateY(-4px);
+    }
+
+    .theme-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .theme-icon {
+      color: var(--accent-cyan);
+      opacity: 0.85;
+    }
+
+    .theme-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       10. SPEAKERS DIRECTORY (FILTERABLE)
+       ========================================================================== */
+    .speaker-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-cyan);
+    }
+
+    .filter-btn.active {
+      background: var(--gradient-hero);
+      color: #03151e;
+      border-color: transparent;
+      box-shadow: 0 8px 20px -6px rgba(34, 211, 238, 0.45);
+    }
+
+    .speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .speaker-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: var(--transition);
+    }
+
+    .speaker-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-4px);
+      background: var(--bg-elevated);
+    }
+
+    .speaker-card.hidden {
+      display: none;
+    }
+
+    .speaker-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .speaker-avatar.intl {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+
+    .speaker-avatar.natl {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .speaker-info .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      margin-bottom: 6px;
+    }
+
+    .badge.intl {
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--accent-cyan);
+    }
+
+    .badge.natl {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-emerald);
+    }
+
+    .speaker-info h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .speaker-info p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       11. ABSTRACT GUIDELINES & REGISTRATION
+       ========================================================================== */
+    .submission-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .spec-item {
+      background: rgba(3, 17, 24, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .spec-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .spec-item strong {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .abstract-checklist {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .abstract-checklist h4 {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .checklist-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-chip {
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #a7f3d0;
+    }
+
+    /* Registration Fee Cards */
+    .fees-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .fee-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(3, 17, 24, 0.65);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .fee-row:hover {
+      border-color: var(--accent-emerald);
+      transform: translateX(4px);
+    }
+
+    .fee-row .cat {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .fee-row .sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .fee-row .price {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
+
+    .info-notice {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.24);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+
+    .info-notice strong {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ==========================================================================
+       12. CONTACT & FOOTER
+       ========================================================================== */
+    .contact-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(34, 211, 238, 0.1) 100%);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .contact-banner h3 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-banner p {
+      color: var(--text-secondary);
+      max-width: 540px;
+    }
+
+    .email-box {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .email-pill {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      padding: 14px 20px;
+      border-radius: var(--radius-full);
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-cyan);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0;
+      background: #020c12;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #07222e;
+      border: 1px solid var(--accent-emerald);
+      color: var(--text-primary);
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-card);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition);
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Back to Top */
+    #back-to-top {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-cyan);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 800;
+    }
+    #back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #back-to-top:hover {
+      background: var(--accent-cyan);
+      color: #03151e;
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .objectives-grid,
+      .submission-grid {
+        grid-template-columns: 1fr;
+      }
+      .leadership-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .themes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: flex; }
+
+      .section { padding: 72px 0; }
+      .hero { padding: 110px 0 64px; }
+      .hero-meta-row,
+      .about-grid,
+      .themes-grid,
+      .leadership-grid,
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-banner { padding: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">IC</div>
+        <div class="brand-text">
+          <strong>ICNSF-2027</strong>
+          <span>School of Nano Sciences, CUG</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#leadership">Committee</a>
+        <a href="#themes">Themes</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#submission">Abstracts &amp; Fees</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary nav-cta">Submit / Contact</a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#about">About &amp; Objectives</a>
+    <a href="#leadership">Organizing Committee</a>
+    <a href="#themes">Conference Themes</a>
+    <a href="#speakers">Distinguished Speakers</a>
+    <a href="#submission">Abstract Guidelines &amp; Fees</a>
+    <a href="#contact">Contact Us</a>
+  </div>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+      <canvas id="nano-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="uni-pill">
+            <span class="dot"></span>
+            Central University of Gujarat • School of Nano Sciences (SNS)
+          </div>
+
+          <div class="hero-code">ICNSF-2027</div>
+          <h1 class="hero-title">
+            International Conference on <span class="text-gradient">Nanoscience &amp; Technology</span> for Sustainable Future
+          </h1>
+
+          <p class="hero-tagline">
+            Interdisciplinary research, innovation and collaboration for a sustainable future.
+          </p>
+          <span class="hero-motto">From Nano to Impact: Innovation for a Sustainable Future</span>
+
+          <div class="hero-actions">
+            <a href="#submission" class="btn btn-primary">
+              <span>Abstract Guidelines</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#speakers" class="btn btn-secondary">
+              <span>Explore 16+ Speakers</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-row">
+            <div class="meta-chip">
+              <div class="label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Dates
+              </div>
+              <div class="value">18th &amp; 19th Feb, 2027</div>
+            </div>
+            <div class="meta-chip">
+              <div class="label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Venue
+              </div>
+              <div class="value">Auditorium, CUG Kundhela, Vadodara</div>
+            </div>
+            <div class="meta-chip">
+              <div class="label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Conference Mode
+              </div>
+              <div class="value">Hybrid (Physical + Online)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Summary Panel -->
+        <aside class="hero-panel reveal">
+          <div class="countdown-header">
+            <span>Countdown to Conference</span>
+            <span class="hybrid-badge">Hybrid Mode</span>
+          </div>
+
+          <div class="countdown-grid" id="countdown">
+            <div class="cd-box">
+              <span class="cd-num" id="cd-days">--</span>
+              <span class="cd-label">Days</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-hours">--</span>
+              <span class="cd-label">Hours</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-mins">--</span>
+              <span class="cd-label">Mins</span>
+            </div>
+            <div class="cd-box">
+              <span class="cd-num" id="cd-secs">--</span>
+              <span class="cd-label">Secs</span>
+            </div>
+          </div>
+
+          <div class="pillars-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+            Core Interdisciplinary Pillars
+          </div>
+
+          <div class="pillar-list">
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              </div>
+              <span>Green Synthesis &amp; Nanocatalysis</span>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="7" width="12" height="10" rx="2"/><path d="M10 7V4h4v3m-6 10v3m8-3v3"/></svg>
+              </div>
+              <span>Nanoelectronics &amp; Energy Storage</span>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span>Nanomedicine &amp; Drug Delivery</span>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </div>
+              <span>Environmental Water Purification &amp; Agriculture</span>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <span>Biobased Polymeric Materials</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PROGRAM FORMAT STRIP ==================== -->
+    <div class="format-strip">
+      <div class="container format-grid">
+        <div class="format-pill">Keynote Addresses</div>
+        <div class="format-pill">Plenary Talks</div>
+        <div class="format-pill">Invited Talks</div>
+        <div class="format-pill">Oral Presentations</div>
+        <div class="format-pill">Poster Sessions</div>
+        <div class="format-pill award">Best Poster Awards</div>
+        <div class="format-pill award">Young Scientist Awards</div>
+      </div>
+    </div>
+
+    <!-- ==================== ABOUT, RATIONALE & OBJECTIVES ==================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Vision &amp; Background</span>
+          <h2 class="section-title">Bridging Disciplines for <span class="text-gradient">Sustainable Impact</span></h2>
+          <p class="section-subtitle">
+            Hosted by the School of Nano Sciences (SNS), Central University of Gujarat, Kundhela, Vadodara, India.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card reveal">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/></svg>
+            </div>
+            <h3>Conference Rationale</h3>
+            <p>
+              Nanoscience is driving next-generation medicine, electronics, energy, and sustainable materials. However, interdisciplinary dialogue among chemists, biologists, physicists, pharmacists, and engineers is needed. This conference will bridge that gap and promote collaboration for <strong>Atmanirbhar Bharat</strong> and the <strong>Sustainable Development Goals (SDGs)</strong>.
+            </p>
+          </div>
+
+          <div class="glass-card reveal">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+            </div>
+            <h3>About the University &amp; School</h3>
+            <p>
+              <strong>Central University of Gujarat (CUG)</strong> is a Central University established under the Central Universities Act, 2009. The <strong>School of Nano Sciences</strong> is actively engaged in cutting-edge research in nanomaterials, green synthesis, green and sustainable materials, environmental bioremediation, polymer nanocomposites, electrodes for fuel cells, energy storage, nanomedicine, and drug delivery systems with high-impact publications and funded projects.
+            </p>
+          </div>
+        </div>
+
+        <div class="objectives-grid">
+          <div class="glass-card reveal">
+            <h3>Conference Objectives</h3>
+            <ul class="check-list">
+              <li>
+                <span class="check-badge">&#10003;</span>
+                <span>To provide a platform for dissemination of the latest research in Nanoscience and Technology.</span>
+              </li>
+              <li>
+                <span class="check-badge">&#10003;</span>
+                <span>Fostering industry-academia interaction and international collaborations.</span>
+              </li>
+              <li>
+                <span class="check-badge">&#10003;</span>
+                <span>Provide exposure to M.Sc. and PhD scholars to global research trends.</span>
+              </li>
+              <li>
+                <span class="check-badge">&#10003;</span>
+                <span>Discussion of translational aspects — from lab to market — for nanoproducts.</span>
+              </li>
+              <li>
+                <span class="check-badge">&#10003;</span>
+                <span>Promotion of green and sustainable approaches in nanotechnology.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="glass-card reveal">
+            <h3>Key Outcomes</h3>
+            <div class="outcome-box">
+              <svg class="icon-gold" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <div>
+                <strong>Publications &amp; Proceedings</strong>
+                <span>Conference proceedings with ISBN and a special issue in a reputed Scopus-indexed journal.</span>
+              </div>
+            </div>
+            <div class="outcome-box">
+              <svg class="icon-gold" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <div>
+                <strong>Research Partnerships</strong>
+                <span>MoUs for collaborative research across national and international institutions.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ORGANIZING LEADERSHIP ==================== -->
+    <section class="section section-alt" id="leadership">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Leadership</span>
+          <h2 class="section-title">Organizing <span class="text-gradient">Committee</span></h2>
+          <p class="section-subtitle">Guided by the academic leadership of Central University of Gujarat.</p>
+        </div>
+
+        <div class="leadership-grid">
+          <div class="leader-card reveal">
+            <span class="leader-role">Chief Patron</span>
+            <div class="avatar-ring"><div class="avatar-inner">VS</div></div>
+            <h4>Prof. Vijita Singh Aggarwal</h4>
+            <p>Hon'ble Vice-Chancellor, CUG</p>
+          </div>
+
+          <div class="leader-card reveal">
+            <span class="leader-role">Patron</span>
+            <div class="avatar-ring"><div class="avatar-inner">HP</div></div>
+            <h4>Prof. H B Patel</h4>
+            <p>Registrar (I/C), CUG</p>
+          </div>
+
+          <div class="leader-card reveal">
+            <span class="leader-role">Chairperson</span>
+            <div class="avatar-ring"><div class="avatar-inner">BP</div></div>
+            <h4>Prof. Bhawana Pathak</h4>
+            <p>Dean, SNS, CUG</p>
+          </div>
+
+          <div class="leader-card reveal">
+            <span class="leader-role">Convener</span>
+            <div class="avatar-ring"><div class="avatar-inner">VP</div></div>
+            <h4>Prof. Vinod V. T Padil</h4>
+            <p>Professor, SNS, CUG</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONFERENCE THEMES ==================== -->
+    <section class="section" id="themes">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Scientific Tracks</span>
+          <h2 class="section-title">Conference <span class="text-gradient">Themes</span></h2>
+          <p class="section-subtitle">Nine focused tracks spanning synthesis, devices, medicine, environment, and commercialization.</p>
+        </div>
+
+        <div class="themes-grid">
+          <article class="theme-card reveal">
+            <div class="theme-top">
+              <span class="theme-num">THEME 01</span>
+              <svg class="theme-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+            </div>
+            <h3>Greener Synthesis of Nanomaterials and Nanocomposites and their Applications in Nanocatalysis</h3>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-top">
+              <span class="theme-num">THEME 02</span>
+              <svg class="theme-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3>Polymer Nanocomposites, 2D Materials, Nanofabrication &amp; Smart Coatings</h3>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-top">
+              <span class="theme-num">THEME 03</span>
+              <svg class="theme-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <h3>Nanomedicine, Drug Delivery &amp; Theranostics</h3>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-top">
+              <span class="theme-num">THEME 04</span>
+              <svg class="theme-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Nanoelectronics, Sensors &amp; Energy Storage (Batteries and Supercapacitors)</h3>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-top">
+              <span class="theme-num">THEME 05</span>
+              <svg class="theme-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <h3>Nanotechnology for Environment, Agriculture &amp; Water Purification</h3>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-top">
+              <span class="theme-num">THEME 06</span>
+              <svg class="theme-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <h3>Functional Polymeric Materials, Biobased Polymers, Micro/Nano-Plastics and Nanogels</h3>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-top">
+              <span class="theme-num">THEME 07</span>
+              <svg class="theme-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3>IPR, Regulatory Issues &amp; Commercialisation of Nanoproducts</h3>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-top">
+              <span class="theme-num">THEME 08</span>
+              <svg class="theme-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l2-7 4 14 4-10 2 3h5"/></svg>
+            </div>
+            <h3>Acoustic / Chemical / Physical / Environmental Sensors</h3>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-top">
+              <span class="theme-num">THEME 09</span>
+              <svg class="theme-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12h10"/></svg>
+            </div>
+            <h3>Anti-Vibration Materials and Technologies</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DISTINGUISHED SPEAKERS ==================== -->
+    <section class="section section-alt" id="speakers">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Global &amp; National Experts</span>
+          <h2 class="section-title">Invited <span class="text-gradient">Speakers</span></h2>
+          <p class="section-subtitle">Learn from leading scientists, professors, and research directors across the globe.</p>
+        </div>
+
+        <div class="speaker-controls reveal">
+          <button class="filter-btn active" data-filter="all">All Speakers (16)</button>
+          <button class="filter-btn" data-filter="intl">International Speakers (6)</button>
+          <button class="filter-btn" data-filter="natl">National Speakers (10)</button>
+        </div>
+
+        <div class="speakers-grid" id="speakers-grid">
+          <!-- International Speakers -->
+          <div class="speaker-card reveal" data-category="intl">
+            <div class="speaker-avatar intl">MČ</div>
+            <div class="speaker-info">
+              <span class="badge intl">International</span>
+              <h4>Prof. Miroslav Černík</h4>
+              <p>Technical University of Liberec (TUL), Czech Republic</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="intl">
+            <div class="speaker-avatar intl">RV</div>
+            <div class="speaker-info">
+              <span class="badge intl">International</span>
+              <h4>Prof. Dr. Rajender S. Varma</h4>
+              <p>U.S. Environmental Protection Agency, Ohio, USA</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="intl">
+            <div class="speaker-avatar intl">JC</div>
+            <div class="speaker-info">
+              <span class="badge intl">International</span>
+              <h4>Dr. Jun Young Cheong</h4>
+              <p>James Watt School of Engineering, University of Glasgow, Scotland</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="intl">
+            <div class="speaker-avatar intl">AK</div>
+            <div class="speaker-info">
+              <span class="badge intl">International</span>
+              <h4>Dr. Ashok Keerthi, PhD</h4>
+              <p>The University of Manchester, Oxford Road, Manchester</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="intl">
+            <div class="speaker-avatar intl">SW</div>
+            <div class="speaker-info">
+              <span class="badge intl">International</span>
+              <h4>Prof. Dr. Stanisław Wacławek</h4>
+              <p>Environmental Catalysis Laboratory, TUL, Liberec, Czech Republic</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="intl">
+            <div class="speaker-avatar intl">RT</div>
+            <div class="speaker-info">
+              <span class="badge intl">International</span>
+              <h4>Dr. Rafael Omar Torres-Mendieta</h4>
+              <p>University of Padua, Padua, Italy</p>
+            </div>
+          </div>
+
+          <!-- National Speakers -->
+          <div class="speaker-card reveal" data-category="natl">
+            <div class="speaker-avatar natl">MM</div>
+            <div class="speaker-info">
+              <span class="badge natl">National</span>
+              <h4>Dr. Mohana Krishna Reddy Mudiam</h4>
+              <p>IPFT, DCPC, Ministry of Chemicals and Fertilisers, Gurugram, Haryana, India</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="natl">
+            <div class="speaker-avatar natl">MG</div>
+            <div class="speaker-info">
+              <span class="badge natl">National</span>
+              <h4>Prof. Dr. Manoj B. Gawande</h4>
+              <p>Institute of Chemical Technology (ICT), Mumbai, Maharashtra</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="natl">
+            <div class="speaker-avatar natl">SK</div>
+            <div class="speaker-info">
+              <span class="badge natl">National</span>
+              <h4>Dr. Suresh K I</h4>
+              <p>Scientist – G, CSIR-NIIST, GoI, Thiruvananthapuram, India</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="natl">
+            <div class="speaker-avatar natl">PS</div>
+            <div class="speaker-info">
+              <span class="badge natl">National</span>
+              <h4>Dr. Padmanapan Saravanan</h4>
+              <p>DMRL-DRDO, Hyderabad, India</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="natl">
+            <div class="speaker-avatar natl">RK</div>
+            <div class="speaker-info">
+              <span class="badge natl">National</span>
+              <h4>Dr. Ramesh Kumar A.V</h4>
+              <p>Scientist G, Naval Physical &amp; Oceanographic Laboratory (NPOL), DRDO</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="natl">
+            <div class="speaker-avatar natl">RP</div>
+            <div class="speaker-info">
+              <span class="badge natl">National</span>
+              <h4>Prof. Dr. Rajendra Pilankatta</h4>
+              <p>Department of Molecular Biology, Central University of Kerala</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="natl">
+            <div class="speaker-avatar natl">CP</div>
+            <div class="speaker-info">
+              <span class="badge natl">National</span>
+              <h4>Prof. Dr. Chittaranjan Patra</h4>
+              <p>Chief Scientist, Dept. of Applied Biology, CSIR-IICT, Hyderabad</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="natl">
+            <div class="speaker-avatar natl">PS</div>
+            <div class="speaker-info">
+              <span class="badge natl">National</span>
+              <h4>Dr. Prakash Sarangi</h4>
+              <p>Scientist (Microbiology), Central Agricultural University, Imphal, India</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="natl">
+            <div class="speaker-avatar natl">RD</div>
+            <div class="speaker-info">
+              <span class="badge natl">National</span>
+              <h4>Dr. Rambabu Dandela</h4>
+              <p>Institute of Chemical Technology (ICT), Bhubaneshwar, Odisha</p>
+            </div>
+          </div>
+
+          <div class="speaker-card reveal" data-category="natl">
+            <div class="speaker-avatar natl">DP</div>
+            <div class="speaker-info">
+              <span class="badge natl">National</span>
+              <h4>Prof. Dr. D. Padmanabhan</h4>
+              <p>Professor, Bombay College of Pharmacy • Ex-Scientist, Bhabha Atomic Research Centre (BARC)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABSTRACT GUIDELINES & REGISTRATION ==================== -->
+    <section class="section" id="submission">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Call for Papers</span>
+          <h2 class="section-title">Abstract Guidelines &amp; <span class="text-gradient">Registration</span></h2>
+          <p class="section-subtitle">Invited from researchers, academicians, scientists, industry professionals, and students.</p>
+        </div>
+
+        <div class="submission-grid">
+          <!-- Abstract Guidelines -->
+          <div class="glass-card reveal">
+            <h3>Abstract Submission Guidelines</h3>
+            <p>
+              Abstracts for ICNSF-2027 must be original, unpublished, and relevant to the conference themes. Authors may indicate their preference for oral or poster presentation; however, the final presentation category will be decided by the scientific committee. Acceptance notifications and further submission details will be communicated by the organising committee.
+            </p>
+
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span>Word Limit &amp; Language</span>
+                <strong>250–300 Words (English)</strong>
+              </div>
+              <div class="spec-item">
+                <span>File Format</span>
+                <strong>MS Word (.doc / .docx)</strong>
+              </div>
+              <div class="spec-item">
+                <span>Typography</span>
+                <strong>Times New Roman, 12-pt</strong>
+              </div>
+              <div class="spec-item">
+                <span>Spacing &amp; Keywords</span>
+                <strong>1.5 Line Spacing • 4–6 Keywords</strong>
+              </div>
+            </div>
+
+            <div class="abstract-checklist">
+              <h4>Required Abstract Structure &amp; Details:</h4>
+              <div class="checklist-tags">
+                <span class="tag-chip">Title</span>
+                <span class="tag-chip">Author Names (Underline Presenting Author)</span>
+                <span class="tag-chip">Institutional Affiliations</span>
+                <span class="tag-chip">Email Address</span>
+                <span class="tag-chip">Background</span>
+                <span class="tag-chip">Objectives</span>
+                <span class="tag-chip">Methodology</span>
+                <span class="tag-chip">Key Results</span>
+                <span class="tag-chip">Conclusion</span>
+                <span class="tag-chip">Appropriate Scientific Theme</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registration Fees & Deadlines -->
+          <div class="glass-card reveal">
+            <h3>Registration Fees</h3>
+            <p>Applicable for conference participation across categories.</p>
+
+            <div class="fees-stack">
+              <div class="fee-row">
+                <div>
+                  <span class="cat">Masters' &amp; Research Students</span>
+                  <span class="sub">M.Sc. &amp; Ph.D. Scholars</span>
+                </div>
+                <div class="price">&#8377;1,000</div>
+              </div>
+
+              <div class="fee-row">
+                <div>
+                  <span class="cat">Faculty</span>
+                  <span class="sub">Academicians &amp; Researchers</span>
+                </div>
+                <div class="price">&#8377;1,500</div>
+              </div>
+
+              <div class="fee-row">
+                <div>
+                  <span class="cat">Industrial Delegates</span>
+                  <span class="sub">Industry Professionals</span>
+                </div>
+                <div class="price">&#8377;2,000</div>
+              </div>
+            </div>
+
+            <div class="info-notice">
+              <strong>Registration Deadlines</strong>
+              With Abstract: <em>To be announced</em><br />
+              Without Abstract: <em>To be announced</em>
+            </div>
+
+            <div class="info-notice">
+              <strong>Bank Details</strong>
+              Payment &amp; bank transfer details will be shared by the organising committee upon inquiry or notification.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-banner reveal">
+          <div>
+            <h3>Have Questions or Ready to Submit?</h3>
+            <p>
+              Reach out to the ICNSF-2027 Organising Committee at the School of Nano Sciences, Central University of Gujarat for abstract submissions, registration, or sponsorship queries.
+            </p>
+          </div>
+
+          <div class="email-box">
+            <span class="email-pill" id="email-text">cugsns.icnsf2027@gmail.com</span>
+            <button class="btn btn-secondary" id="copy-email-btn" type="button">
+              Copy Email
+            </button>
+            <a href="mailto:cugsns.icnsf2027@gmail.com?subject=ICNSF-2027%20Inquiry%20/%20Abstract%20Submission" class="btn btn-primary">
+              Send Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>ICNSF-2027</strong> • School of Nano Sciences (SNS), Central University of Gujarat, Kundhela, Vadodara, Gujarat, India.
+      </div>
+      <div>
+        18th &amp; 19th February, 2027 • Hybrid Mode (Physical + Online)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span>Email copied to clipboard!</span>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: CANVAS PARTICLES, COUNTDOWN, FILTERS, SCROLL REVEALS
+       ========================================================================== */ -->
+  <script>
+    (function () {
+      // 1. Mobile Menu Toggle
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      menuToggle.addEventListener('click', () => {
+        mobileNav.classList.toggle('open');
+      });
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileNav.classList.remove('open'));
+      });
+
+      // 2. Scroll Progress, Sticky Navbar, Back-to-Top & Active Link
+      const navbar = document.getElementById('navbar');
+      const progressBar = document.getElementById('scroll-progress');
+      const backToTop = document.getElementById('back-to-top');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const sections = document.querySelectorAll('main section[id]');
+
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+        progressBar.style.width = `${progress}%`;
+
+        navbar.classList.toggle('scrolled', scrollY > 40);
+        backToTop.classList.toggle('show', scrollY > 400);
+
+        let currentId = '';
+        sections.forEach(sec => {
+          if (scrollY >= sec.offsetTop - 130) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+      });
+
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // 3. Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('visible'), (idx % 4) * 65);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach(el => observer.observe(el));
+
+      // 4. Countdown Timer to February 18, 2027 (09:00 IST)
+      const targetDate = new Date('2027-02-18T09:00:00+05:30').getTime();
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-mins');
+      const sEl = document.getElementById('cd-secs');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetDate - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        dEl.textContent = String(days).padStart(2, '0');
+        hEl.textContent = String(hours).padStart(2, '0');
+        mEl.textContent = String(mins).padStart(2, '0');
+        sEl.textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 5. Speaker Filter Tabs
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const speakerCards = document.querySelectorAll('.speaker-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+
+          speakerCards.forEach(card => {
+            const matches = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !matches);
+          });
+        });
+      });
+
+      // 6. Copy Email with Toast
+      const copyBtn = document.getElementById('copy-email-btn');
+      const toast = document.getElementById('toast');
+      const emailText = document.getElementById('email-text').textContent.trim();
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(emailText);
+        } catch {
+          const temp = document.createElement('input');
+          temp.value = emailText;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      });
+
+      // 7. Interactive Nano-Lattice Particle Network (Hero Canvas)
+      const canvas = document.getElementById('nano-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let mouse = { x: null, y: null };
+
+      function resizeCanvas() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        initParticles();
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = Math.min(70, Math.floor((canvas.width * canvas.height) / 18000));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            r: Math.random() * 2.2 + 1.2,
+            color: Math.random() > 0.5 ? 'rgba(34, 211, 238, 0.7)' : 'rgba(16, 185, 129, 0.7)'
+          });
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          // Subtle mouse repulsion
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 110 && dist > 0) {
+              p.x += (dx / dist) * 0.8;
+              p.y += (dy / dist) * 0.8;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / 135) * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      animateParticles();
+    })();
+  </script>
+</body>
+</html>
